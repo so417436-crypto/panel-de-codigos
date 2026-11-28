@@ -1,0 +1,52 @@
+ ZOE · admin
+.contenedor.ancho{max-width:1200px}
+.pagina-admin{padding-bottom:2.5rem}
+.titulo-admin{font-size:1.5rem;font-weight:800;margin:.2rem 0}
+.chip-modo{background:#FFF4DB;color:#8A5A00}
+.chip-modo.firebase{background:#E7F8F0;color:#17734F}
+
+
+.kpi{height:100%;box-shadow:0 8px 22px rgba(60,60,120,.07)}
+.kpi strong{font-size:1.55rem;line-height:1.1;font-weight:800}
+.kpi small{font-size:.66rem}
+.dashboard-icono.verde{color:#17734F;background:#E7F8F0}
+.delta-sube{color:#17734F;font-weight:700}
+.delta-baja{color:#A8264A;font-weight:700}
+
+ Gráficos 
+.grafico{position:relative;height:260px}
+.selector-rango{width:auto;min-width:104px;border-radius:99px;font-size:.72rem;font-weight:600;border:1px solid var(--borde)}
+
+Tabla 
+.tabla-zoe{--bs-table-bg:transparent;font-size:.78rem}
+.tabla-zoe thead th{
+  font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--suave);
+  border-bottom:1px solid var(--borde);white-space:nowrap;
+}
+.tabla-zoe td{border-color:var(--borde);padding:.7rem .5rem}
+.celda-usuario{display:flex;align-items:center;gap:.65rem;min-width:180px}
+.avatar-tabla{
+  width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;
+  font-size:.68rem;font-weight:700;color:#fff;background:var(--grad);background-size:cover;background-position:center;
+}
+.celda-usuario strong{display:block;font-size:.78rem;font-weight:700;word-break:break-word}
+.celda-usuario small{display:block;font-size:.66rem;color:var(--suave);word-break:break-all}
+.chip-ok{background:#E7F8F0;color:#17734F}
+.chip-pend{background:#FFF4DB;color:#8A5A00}
+.chip-susp{background:#FDEBF0;color:#A8264A}
+.chip-adm{background:#EAE7FF;color:#4B3FC2}
+.acciones-tabla{display:flex;gap:.4rem;justify-content:flex-end;flex-wrap:wrap}
+.btn-tabla{
+  border:1px solid var(--borde);background:#fff;color:var(--texto);border-radius:99px;
+  padding:.3rem .7rem;font-size:.64rem;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s;
+}
+.btn-tabla:hover:not(:disabled){background:#F1F2F7;border-color:var(--lila-claro)}
+.btn-tabla:disabled{opacity:.45;cursor:not-allowed}
+.btn-tabla.peligro{color:var(--error)}
+
+@media (max-width:575.98px){
+  .titulo-admin{font-size:1.25rem}
+  .kpi strong{font-size:1.25rem}
+  .grafico{height:230px}
+  .dashboard-tarjeta.kpi{padding:.75rem}
+}

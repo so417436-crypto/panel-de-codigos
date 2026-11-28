@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZOE | Mi Perfil</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="perfil.css">
+<!-- Estilos nuevos: crear perfil, cerrar sesión y pantalla bloqueada (no cambian perfil.css) -->
+<link rel="stylesheet" href="zoe-auth.css">
+</head>
+
+<body>
+
+<div id="bannerOffline" class="banner-offline" role="alert">
+  <i class="fa-solid fa-wifi-slash"></i>
+  <span>Sin conexión. Los cambios se guardarán cuando vuelvas a estar en línea.</span>
+  <button type="button" id="btnReconectar">Reintentar</button>
+</div>
+
+<header class="topbar">
+  <div class="container-fluid contenedor d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      <div class="logo-z">Z</div>
+      <div class="marca"><strong>ZOE</strong><small>Perfil</small></div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="dropdown">
+        <button class="btn-icono sin-fondo" id="btnCampana" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notificaciones">
+          <i class="fa-regular fa-bell"></i><span class="punto" id="puntoNotif"></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end notificaciones">
+          <li><h6 class="dropdown-header">Notificaciones</h6></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-droplet"></i> Hora de hidratarte</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-shield-heart"></i> Tu cuenta está verificada</a></li>
+        </ul>
+      </div>
+      <div class="avatar-mini" id="avatarMini">CM</div>
+    </div>
+  </div>
+</header>
+
+<main class="container-fluid contenedor pagina">
+
+  <!-- Encabezado -->
+  <div class="encabezado">
+    <button class="btn-icono" id="btnAtras" aria-label="Volver"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="text-center">
+      <h1 id="tituloPagina">Mi Perfil</h1>
+      <p id="subtituloPagina"><i class="fa-solid fa-shield-halved"></i> Espacio seguro y protegido</p>
+    </div>
+    <button class="btn-icono" id="btnAyuda" aria-label="Ayuda"><i class="fa-solid fa-headset"></i></button>
+  </div>
+
+  <!-- Apartado "Crea tu perfil" (solo se muestra cuando el perfil está incompleto) -->
+  <section class="aviso-crear" id="avisoCrear" hidden>
+    <span class="aviso-icono"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+    <div>
+      <strong>Crea tu perfil ZOE</strong>
+      <p>Revisa tus datos, completa lo que falte y toca <b>Guardar cambios</b>. Después agrega tu contacto de emergencia y, si quieres, tu foto.</p>
+    </div>
+  </section>
+
+  <section class="dashboard-resumen" aria-labelledby="tituloDashboard">
+    <div class="dashboard-cabecera">
+      <div>
+        <span class="dashboard-etiqueta">PANEL PERSONAL</span>
+        <h2 id="tituloDashboard">Resumen de tu cuenta</h2>
+        <p>Consulta rápidamente el estado de tu perfil y tus contactos.</p>
+      </div>
+      <span class="estado-conexion" id="dashboardConexion">
+        <span class="estado-punto"></span>
+        <span id="dashboardConexionTexto">Conectado</span>
+      </span>
+    </div>
+
+    <div class="dashboard-grid">
+      <article class="dashboard-tarjeta">
+        <span class="dashboard-icono"><i class="fa-regular fa-user"></i></span>
+        <div>
+          <span class="dashboard-label">Estado del perfil</span>
+          <strong id="dashboardPerfilEstado">Completo</strong>
+          <div class="barra-progreso" role="progressbar"
+               aria-label="Completitud del perfil"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <span id="dashboardProgreso"></span>
+          </div>
+          <small id="dashboardProgresoTexto">100 % completado</small>
+        </div>
+      </article>
+
+      <article class="dashboard-tarjeta">
+        <span class="dashboard-icono azul"><i class="fa-solid fa-phone"></i></span>
+        <div>
+          <span class="dashboard-label">Contactos de emergencia</span>
+          <strong id="dashboardContactos">0</strong>
+          <small>Contactos guardados</small>
+        </div>
+      </article>
+
+      <a class="dashboard-acceso" href="#formPerfil">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <span>Editar información</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a class="dashboard-acceso" href="#listaContactos">
+        <i class="fa-solid fa-address-book"></i>
+        <span>Ver contactos SOS</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+  <!-- Foto -->
+  <section class="foto-perfil text-center">
+    <div class="anillo-foto">
+      <div class="foto" id="foto"><span id="iniciales">CM</span></div>
+      <label class="btn-camara" for="inputFoto" aria-label="Cambiar foto"><i class="fa-solid fa-camera"></i></label>
+      <input type="file" id="inputFoto" accept="image/*" hidden>
+    </div>
+    <h2 class="nombre-usuario"><span id="nombreTitulo">santiago ordoñez</span> <i class="fa-solid fa-circle-check verificado"></i></h2>
+    <p class="miembro" id="miembroDesde">Miembro ZOE desde 2023</p>
+    <label for="inputFoto" class="cambiar-foto">Cambiar foto <i class="fa-solid fa-pen"></i></label>
+  </section>
+
+  <div class="row g-3 justify-content-center">
+
+    <!-- Información personal -->
+    <div class="col-12 col-lg-6">
+      <section class="tarjeta h-100">
+        <div class="tarjeta-titulo">
+          <h3><i class="fa-regular fa-user"></i> Información Personal</h3>
+          <span class="chip chip-azul">Activo</span>
+        </div>
+
+        <form id="formPerfil" novalidate>
+          <div class="dato">
+            <span class="etiqueta">Nombre completo</span>
+            <div class="valor" data-campo="nombre">santiago ordoñez</div>
+          </div>
+
+          <div class="dato">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="etiqueta">Correo electrónico</span>
+              <span class="chip chip-azul"><i class="fa-solid fa-lock"></i> Verificado</span>
+            </div>
+            <div class="valor pequeño" data-campo="correo">so417436@gmail.com</div>
+            <p class="nota"><i class="fa-regular fa-circle"></i> Protegido para resguardar la seguridad de tu cuenta ZOE.</p>
+          </div>
+
+          <div class="dato mb-0">
+            <span class="etiqueta">Teléfono de contacto</span>
+            <div class="valor pequeño" data-campo="telefono">+57 312 345 678</div>
+          </div>
+
+          <div class="acciones-edicion" id="accionesEdicion" hidden>
+            <button type="button" class="btn-sec" id="btnCancelar">Cancelar</button>
+            <button type="submit" class="btn-guardar">Guardar cambios</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Contactos de emergencia -->
+    <div class="col-12 col-lg-6">
+      <section class="tarjeta h-100">
+        <div class="tarjeta-titulo">
+          <h3><span class="sos">SOS</span> Contactos de Emergencia</h3>
+          <small class="contador" id="contador">0 guardados</small>
+        </div>
+
+        <ul class="lista-contactos" id="listaContactos"></ul>
+
+        <div class="vacio-contactos" id="vacioContactos">
+          <span class="vacio-icono"><i class="fa-solid fa-address-book"></i></span>
+          <strong>Aún no tienes contactos de emergencia</strong>
+          <p>Agrega a las personas de confianza a quienes podrás llamar cuando lo necesites.</p>
+        </div>
+
+        <button type="button" class="btn-agregar" id="btnAgregarContacto">
+          <i class="fa-solid fa-plus"></i> <span>Agregar contacto</span>
+        </button>
+        <p class="nota mt-3 mb-0" id="notaContactos" hidden><i class="fa-solid fa-phone"></i> Toca un contacto para llamarlo.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Editar perfil, panel de administrador y cerrar sesión -->
+  <div class="row justify-content-center mt-4">
+    <div class="col-12 col-md-8 col-lg-6">
+      <button type="button" class="btn-editar" id="btnEditar">
+        <i class="fa-solid fa-pen"></i> <span>Editar Perfil</span>
+      </button>
+      <a href="admin.html" class="btn-salir btn-admin mt-3 text-decoration-none" id="linkAdmin" hidden>
+        <i class="fa-solid fa-chart-line"></i> <span>Ir al panel de administrador</span>
+      </a>
+      <button type="button" class="btn-salir mt-3" id="btnCerrarSesion">
+        <i class="fa-solid fa-right-from-bracket"></i> <span>Cerrar sesión</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Simulaciones -->
+  <div class="row justify-content-center mt-4">
+    <div class="col-12 col-lg-8">
+      <section class="tarjeta sandbox">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="sandbox-titulo"><i class="fa-solid fa-sliders"></i> Simulaciones de estado ZOE</span>
+          <span class="demo">Demo Sandbox</span>
+        </div>
+        <p>Prueba las respuestas interactivas de contingencia y validación:</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="chip-btn" id="simError"><i class="fa-solid fa-triangle-exclamation rojo"></i> Simular Error de Validación</button>
+          <button type="button" class="chip-btn" id="simOffline"><i class="fa-solid fa-wifi-slash"></i> Simular Sin Conexión</button>
+          <button type="button" class="chip-btn" id="simSesion"><i class="fa-solid fa-user-lock lila"></i> Simular Sesión No Iniciada</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Navegación inferior -->
+<nav class="nav-inferior" aria-label="Navegación principal">
+  <a href="#" data-seccion="Inicio"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+  <a href="#" data-seccion="Salud"><i class="fa-regular fa-heart"></i><span>Salud</span></a>
+  <a href="#" data-seccion="Nutrición"><i class="fa-solid fa-utensils"></i><span>Nutrición</span></a>
+  <a href="#" data-seccion="Hábitos"><i class="fa-solid fa-seedling"></i><span>Hábitos</span></a>
+  <a href="#" class="activo" aria-current="page"><i class="fa-regular fa-circle-user"></i><span>Perfil</span></a>
+</nav>
+
+<!-- Modal sesión no iniciada -->
+<div class="modal fade" id="modalSesion" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-zoe">
+      <div class="modal-body text-center">
+        <div class="icono-modal"><i class="fa-solid fa-user-lock"></i></div>
+        <h4>Sesión no iniciada</h4>
+        <p>Para ver y editar tu perfil necesitas iniciar sesión en tu cuenta ZOE.</p>
+        <div class="d-grid gap-2">
+          <a href="login-zoe.html" id="linkLoginModal" class="btn-editar text-decoration-none d-flex">Iniciar sesión</a>
+          <button type="button" class="btn-sec" data-bs-dismiss="modal">Ahora no</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal nuevo contacto de emergencia -->
+<div class="modal fade" id="modalContacto" tabindex="-1" aria-labelledby="tituloContacto" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-zoe">
+      <div class="modal-body">
+        <h4 class="text-center" id="tituloContacto">Nuevo contacto de emergencia</h4>
+        <p class="text-center">Esta persona aparecerá en tu lista SOS.</p>
+        <form id="formContacto" novalidate>
+          <div class="dato">
+            <label class="etiqueta" for="ctNombre">Nombre completo</label>
+            <input class="campo-input" id="ctNombre" type="text" maxlength="60" autocomplete="off" placeholder="Ej. Elena Morales">
+            <small class="msg-error" hidden></small>
+          </div>
+          <div class="dato">
+            <label class="etiqueta" for="ctRelacion">Parentesco</label>
+            <select class="campo-input" id="ctRelacion">
+              <option value="">Selecciona una opción</option>
+              <option>Madre</option><option>Padre</option><option>Pareja</option><option>Hermano/a</option>
+              <option>Hijo/a</option><option>Amigo/a</option><option>Otro</option>
+            </select>
+            <small class="msg-error" hidden></small>
+          </div>
+          <div class="dato">
+            <label class="etiqueta" for="ctTelefono">Teléfono</label>
+            <input class="campo-input" id="ctTelefono" type="tel" maxlength="20" inputmode="tel" autocomplete="off" placeholder="+57 300 123 4567">
+            <small class="msg-error" hidden></small>
+          </div>
+          <div class="d-grid gap-2 mt-3">
+            <button type="submit" class="btn-editar">Guardar contacto</button>
+            <button type="button" class="btn-sec" data-bs-dismiss="modal">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" id="toasts"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="perfil.js"></script>
+</body>
+</html>

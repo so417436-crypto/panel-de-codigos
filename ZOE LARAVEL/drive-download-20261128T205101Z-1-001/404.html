@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>404 - Página no encontrada</title>
+
+<style>
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Segoe UI", Inter, Arial, sans-serif;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(167,139,250,.10), transparent 25%),
+        radial-gradient(circle at 20% 80%, rgba(125,211,252,.12), transparent 25%),
+        #fdfdff;
+    color:#17233f;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
+
+.pagina{
+    width:90%;
+    max-width:1250px;
+    margin:auto;
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+
+/* =========================
+   PARTE IZQUIERDA
+========================= */
+
+.texto{
+    width:50%;
+    position:relative;
+    z-index:10;
+}
+
+
+/* =========================
+   404
+========================= */
+
+.numero404{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.numero{
+    font-size:175px;
+    font-weight:900;
+    line-height:.8;
+
+    letter-spacing:-12px;
+
+    color:#17233f;
+
+    text-shadow:
+        5px 5px 0 #e3e0fb,
+        10px 10px 20px rgba(23,35,63,.10);
+
+    transition:.3s;
+}
+
+.numero:hover{
+    transform:translateY(-5px);
+}
+
+
+/* =========================
+   CERO CON CARA
+========================= */
+
+.cero{
+    width:140px;
+    height:140px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #9be8ff,
+            #a78bfa
+        );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:
+        0 15px 30px rgba(167,139,250,.30),
+        inset 0 5px 10px rgba(255,255,255,.5);
+
+    animation:ceroFlotar 3s ease-in-out infinite;
+}
+
+@keyframes ceroFlotar{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+
+.cara{
+    width:90px;
+    height:90px;
+
+    background:white;
+
+    border-radius:50%;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    box-shadow:
+        inset 0 3px 10px rgba(0,0,0,.08);
+}
+
+
+.ojos{
+    display:flex;
+    gap:25px;
+
+    font-size:19px;
+    font-weight:bold;
+
+    color:#17233f;
+}
+
+
+.boca{
+    width:30px;
+    height:15px;
+
+    border-top:4px solid #27334e;
+
+    border-radius:50%;
+
+    margin-top:7px;
+}
+
+
+/* =========================
+   TÍTULO
+========================= */
+
+h1{
+    font-size:58px;
+
+    line-height:1.02;
+
+    margin-top:38px;
+
+    font-weight:900;
+
+    letter-spacing:-2px;
+
+    color:#17233f;
+
+    text-shadow:
+        0 3px 10px rgba(23,35,63,.08);
+}
+
+
+/* =========================
+   LÍNEA DECORATIVA
+========================= */
+
+.linea{
+    width:430px;
+    height:6px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #a78bfa,
+            #7dd3fc
+        );
+
+    border-radius:20px;
+
+    margin:20px 0;
+
+    box-shadow:
+        0 5px 15px rgba(167,139,250,.25);
+}
+
+
+/* =========================
+   DESCRIPCIÓN
+========================= */
+
+.descripcion{
+    font-size:19px;
+
+    line-height:1.7;
+
+    color:#66738d;
+
+    max-width:520px;
+
+    font-weight:500;
+
+    letter-spacing:.2px;
+}
+
+
+/* =========================
+   BOTÓN
+========================= */
+
+.boton{
+    width:430px;
+
+    margin-top:30px;
+
+    padding:18px 25px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #7dd3fc,
+            #a78bfa
+        );
+
+    color:white;
+
+    font-size:18px;
+
+    font-family:inherit;
+
+    font-weight:700;
+
+    letter-spacing:.3px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    box-shadow:
+        0 12px 28px rgba(139,120,240,.30);
+
+    transition:
+        transform .3s,
+        box-shadow .3s,
+        background .3s;
+}
+
+.boton:hover{
+
+    transform:
+        translateY(-5px)
+        scale(1.02);
+
+    background:
+        linear-gradient(
+            100deg,
+            #5ec4f7,
+            #9370f0
+        );
+
+    box-shadow:
+        0 18px 35px rgba(139,120,240,.40);
+}
+
+.boton:active{
+    transform:scale(.98);
+}
+
+
+.casa{
+    font-size:30px;
+    line-height:1;
+}
+
+
+.separador{
+    width:2px;
+    height:30px;
+
+    background:
+        rgba(255,255,255,.45);
+}
+
+
+.flecha{
+    margin-left:auto;
+    font-size:28px;
+
+    transition:.3s;
+}
+
+.boton:hover .flecha{
+    transform:translateX(6px);
+}
+
+
+/* =========================
+   MENSAJE INFERIOR
+========================= */
+
+.mensaje{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+    margin-top:28px;
+
+    color:#68748b;
+
+    font-size:15px;
+
+    line-height:1.5;
+
+    font-weight:500;
+}
+
+
+.corazon{
+
+    font-size:40px;
+
+    color:#a78bfa;
+
+    animation:
+        latido 1.7s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 4px 8px
+            rgba(167,139,250,.30)
+        );
+}
+
+@keyframes latido{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+
+/* =========================
+   ILUSTRACIÓN
+========================= */
+
+.ilustracion{
+    width:48%;
+    height:600px;
+
+    position:relative;
+}
+
+
+/* =========================
+   SOMBRA ROBOT
+========================= */
+
+.sombraRobot{
+
+    position:absolute;
+
+    width:230px;
+    height:35px;
+
+    background:
+        rgba(23,35,63,.16);
+
+    border-radius:50%;
+
+    left:50%;
+    bottom:55px;
+
+    transform:
+        translateX(-50%);
+
+    filter:blur(8px);
+
+    animation:
+        sombraRobot 3s ease-in-out infinite;
+}
+
+@keyframes sombraRobot{
+
+    0%,100%{
+        transform:
+            translateX(-50%)
+            scaleX(1);
+
+        opacity:.35;
+    }
+
+    50%{
+        transform:
+            translateX(-50%)
+            scaleX(.72);
+
+        opacity:.15;
+    }
+}
+
+
+/* =========================
+   ROBOT
+========================= */
+
+.robot{
+
+    position:absolute;
+
+    width:350px;
+    height:470px;
+
+    left:50%;
+    top:75px;
+
+    transform:
+        translateX(-50%);
+
+    animation:
+        flotar 3s ease-in-out infinite;
+
+    z-index:5;
+}
+
+@keyframes flotar{
+
+    0%,100%{
+        transform:
+            translate(-50%,0);
+    }
+
+    50%{
+        transform:
+            translate(-50%,-14px);
+    }
+}
+
+
+/* =========================
+   ANTENA
+========================= */
+
+.antena{
+
+    position:absolute;
+
+    width:7px;
+    height:55px;
+
+    background:#17233f;
+
+    top:-42px;
+    left:50%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius:10px;
+
+    transform-origin:bottom;
+
+    animation:
+        antenaMover 2s ease-in-out infinite;
+}
+
+@keyframes antenaMover{
+
+    0%,100%{
+        transform:
+            translateX(-50%)
+            rotate(-5deg);
+    }
+
+    50%{
+        transform:
+            translateX(-50%)
+            rotate(7deg);
+    }
+}
+
+
+.antena::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:21px;
+    height:21px;
+
+    background:#c084fc;
+
+    border:4px solid #17233f;
+
+    border-radius:50%;
+
+    left:-7px;
+    top:-10px;
+
+    animation:
+        luzAntena 1.2s ease-in-out infinite;
+}
+
+@keyframes luzAntena{
+
+    0%,100%{
+        box-shadow:
+            0 0 5px
+            rgba(192,132,252,.5);
+    }
+
+    50%{
+        box-shadow:
+            0 0 25px
+            rgba(192,132,252,1);
+    }
+}
+
+
+/* =========================
+   CABEZA
+========================= */
+
+.cabeza{
+
+    position:absolute;
+
+    width:310px;
+    height:205px;
+
+    left:20px;
+    top:20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #cdd8f5
+        );
+
+    border:4px solid #17233f;
+
+    border-radius:60px;
+
+    box-shadow:
+        inset 0 5px 8px
+        rgba(255,255,255,.9),
+
+        0 18px 30px
+        rgba(23,35,63,.22);
+}
+
+
+/* =========================
+   OREJAS
+========================= */
+
+.oreja{
+
+    position:absolute;
+
+    width:45px;
+    height:75px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #9be8ff,
+            #a78bfa
+        );
+
+    border:4px solid #17233f;
+
+    border-radius:25px;
+
+    top:63px;
+
+    box-shadow:
+        0 7px 12px
+        rgba(23,35,63,.25);
+}
+
+
+.oreja.izquierda{
+    left:-28px;
+    animation:
+        orejaIzq 3s ease-in-out infinite;
+}
+
+.oreja.derecha{
+    right:-28px;
+    animation:
+        orejaDer 3s ease-in-out infinite;
+}
+
+
+@keyframes orejaIzq{
+
+    0%,100%{
+        transform:rotate(0deg);
+    }
+
+    50%{
+        transform:rotate(-5deg);
+    }
+}
+
+
+@keyframes orejaDer{
+
+    0%,100%{
+        transform:rotate(0deg);
+    }
+
+    50%{
+        transform:rotate(5deg);
+    }
+}
+
+
+.oreja::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:13px;
+    height:28px;
+
+    background:#e9d9ff;
+
+    border-radius:10px;
+
+    left:12px;
+    top:19px;
+
+    box-shadow:
+        0 0 8px
+        rgba(196,164,252,.8);
+}
+
+
+/* =========================
+   PANTALLA
+========================= */
+
+.pantalla{
+
+    position:absolute;
+
+    width:270px;
+    height:165px;
+
+    left:16px;
+    top:16px;
+
+    background:
+        radial-gradient(
+            circle at 50% 30%,
+            #3d3a72,
+            #12102a
+        );
+
+    border:5px solid #a78bfa;
+
+    border-radius:38px;
+
+    box-shadow:
+        inset 0 0 25px
+        rgba(167,139,250,.35),
+
+        0 5px 15px
+        rgba(10,20,50,.35);
+
+    overflow:hidden;
+}
+
+
+.pantalla::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:25px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border-radius:30px;
+
+    top:10px;
+    left:-20px;
+
+    transform:
+        rotate(-25deg);
+}
+
+
+/* =========================
+   OJOS ROBOT
+========================= */
+
+.ojosRobot{
+
+    position:absolute;
+
+    top:43px;
+    left:62px;
+
+    display:flex;
+
+    gap:65px;
+
+    color:#c9b8ff;
+
+    font-size:45px;
+
+    font-weight:bold;
+
+    text-shadow:
+        0 0 8px #b794f6,
+        0 0 18px #7dd3fc;
+
+    animation:
+        parpadear 4s infinite;
+}
+
+@keyframes parpadear{
+
+    0%,45%,50%,100%{
+        transform:scaleY(1);
+    }
+
+    47%,49%{
+        transform:scaleY(.08);
+    }
+}
+
+
+/* =========================
+   BOCA ROBOT
+========================= */
+
+.bocaRobot{
+
+    position:absolute;
+
+    width:65px;
+    height:30px;
+
+    border-top:6px solid #b7a4fb;
+
+    border-radius:50%;
+
+    bottom:25px;
+    left:98px;
+
+    filter:
+        drop-shadow(
+            0 0 5px #7dd3fc
+        );
+
+    animation:
+        bocaAnimada 2.5s ease-in-out infinite;
+}
+
+@keyframes bocaAnimada{
+
+    0%,100%{
+        transform:scaleX(1);
+    }
+
+    50%{
+        transform:scaleX(.7);
+    }
+}
+
+
+/* =========================
+   CUERPO
+========================= */
+
+.cuerpo{
+
+    position:absolute;
+
+    width:225px;
+    height:160px;
+
+    left:62px;
+    top:245px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f7f9fc,
+            #b7c2e6
+        );
+
+    border:4px solid #17233f;
+
+    border-radius:
+        70px 70px 45px 45px;
+
+    box-shadow:
+        inset 0 5px 8px
+        rgba(255,255,255,.8),
+
+        0 15px 25px
+        rgba(23,35,63,.2);
+}
+
+
+.cuerpo::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:130px;
+    height:72px;
+
+    left:43px;
+    top:25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #362f66,
+            #14112a
+        );
+
+    border:3px solid #a78bfa;
+
+    border-radius:20px;
+
+    box-shadow:
+        inset 0 0 15px
+        rgba(167,139,250,.5);
+}
+
+
+.cuerpo::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:12px;
+    height:12px;
+
+    background:#7dd3fc;
+
+    border-radius:50%;
+
+    left:100px;
+    top:35px;
+
+    box-shadow:
+        0 0 7px #7dd3fc,
+        0 0 18px #a78bfa;
+
+    animation:
+        led 1.4s ease-in-out infinite;
+}
+
+@keyframes led{
+
+    0%,100%{
+        opacity:.5;
+        transform:scale(.8);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.3);
+    }
+}
+
+
+/* =========================
+   CORAZÓN ROBOT
+========================= */
+
+.corazonRobot{
+
+    position:absolute;
+
+    left:50%;
+    top:42px;
+
+    transform:
+        translateX(-50%);
+
+    font-size:40px;
+
+    color:#a78bfa;
+
+    z-index:3;
+
+    text-shadow:
+        0 0 8px
+        rgba(167,139,250,.9);
+
+    animation:
+        corazonPulso 1.5s ease-in-out infinite;
+}
+
+@keyframes corazonPulso{
+
+    0%,100%{
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+
+    50%{
+        transform:
+            translateX(-50%)
+            scale(1.18);
+    }
+}
+
+
+/* =========================
+   BRAZOS
+========================= */
+
+.brazo{
+
+    position:absolute;
+
+    width:62px;
+    height:115px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f1f5fa,
+            #aab6d9
+        );
+
+    border:4px solid #17233f;
+
+    border-radius:40px;
+
+    top:20px;
+
+    box-shadow:
+        0 8px 15px
+        rgba(23,35,63,.2);
+
+    transform-origin:
+        top center;
+}
+
+
+.brazoIzquierdo{
+
+    left:-53px;
+
+    transform:rotate(18deg);
+
+    animation:
+        brazoIzquierdo 2.8s ease-in-out infinite;
+}
+
+
+.brazoDerecho{
+
+    right:-53px;
+
+    transform:rotate(-18deg);
+
+    animation:
+        brazoDerecho 2.8s ease-in-out infinite;
+}
+
+
+@keyframes brazoIzquierdo{
+
+    0%,100%{
+        transform:rotate(18deg);
+    }
+
+    50%{
+        transform:rotate(30deg);
+    }
+}
+
+
+@keyframes brazoDerecho{
+
+    0%,100%{
+        transform:rotate(-18deg);
+    }
+
+    50%{
+        transform:rotate(-30deg);
+    }
+}
+
+
+.brazo::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:36px;
+    height:36px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #9be8ff,
+            #a78bfa
+        );
+
+    border:4px solid #17233f;
+
+    border-radius:50%;
+
+    bottom:-14px;
+    left:9px;
+}
+
+
+/* =========================
+   PIERNAS
+========================= */
+
+.piernas{
+
+    position:absolute;
+
+    display:flex;
+
+    gap:20px;
+
+    left:82px;
+    top:395px;
+}
+
+
+.pierna{
+
+    width:75px;
+    height:65px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #edf2f8,
+            #9aa3c9
+        );
+
+    border:4px solid #17233f;
+
+    border-radius:
+        20px 20px 35px 35px;
+
+    box-shadow:
+        0 8px 15px
+        rgba(23,35,63,.2);
+
+    animation:
+        piernas 3s ease-in-out infinite;
+}
+
+
+@keyframes piernas{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(4px);
+    }
+}
+
+
+.pierna::after{
+
+    content:"";
+
+    display:block;
+
+    width:55px;
+    height:18px;
+
+    background:linear-gradient(90deg,#7dd3fc,#a78bfa);
+
+    border:3px solid #17233f;
+
+    border-radius:15px;
+
+    position:absolute;
+
+    margin-top:48px;
+    margin-left:6px;
+}
+
+
+/* =========================
+   PARTÍCULAS
+========================= */
+
+.particula{
+
+    position:absolute;
+
+    width:7px;
+    height:7px;
+
+    background:#a78bfa;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 10px #a78bfa;
+
+    animation:
+        particulaFlotar 3s ease-in-out infinite;
+}
+
+
+.p1{
+    left:35%;
+    top:35%;
+    background:#7dd3fc;
+    box-shadow:0 0 10px #7dd3fc;
+}
+
+.p2{
+    left:72%;
+    top:45%;
+    animation-delay:.7s;
+}
+
+.p3{
+    left:40%;
+    top:70%;
+    animation-delay:1.3s;
+    background:#7dd3fc;
+    box-shadow:0 0 10px #7dd3fc;
+}
+
+.p4{
+    left:80%;
+    top:70%;
+    animation-delay:2s;
+}
+
+
+@keyframes particulaFlotar{
+
+    0%,100%{
+        transform:translateY(0);
+        opacity:.3;
+    }
+
+    50%{
+        transform:translateY(-20px);
+        opacity:1;
+    }
+}
+
+
+/* =========================
+   MAPA
+========================= */
+
+.mapa{
+
+    position:absolute;
+
+    width:145px;
+    height:100px;
+
+    right:0;
+    bottom:95px;
+
+    background:#f1e9fb;
+
+    border:9px solid #a78bfa;
+
+    transform:rotate(10deg);
+
+    box-shadow:
+        0 7px 12px
+        rgba(0,0,0,.12);
+
+    animation:
+        mapaMover 4s ease-in-out infinite;
+}
+
+
+@keyframes mapaMover{
+
+    0%,100%{
+        transform:
+            rotate(10deg)
+            translateY(0);
+    }
+
+    50%{
+        transform:
+            rotate(7deg)
+            translateY(-7px);
+    }
+}
+
+
+.mapa::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:80px;
+    height:45px;
+
+    border:3px dashed #9a8bc4;
+
+    border-radius:50%;
+
+    left:15px;
+    top:18px;
+}
+
+
+.mapa::after{
+
+    content:"×";
+
+    position:absolute;
+
+    color:#7dd3fc;
+
+    font-size:40px;
+
+    font-weight:bold;
+
+    right:15px;
+    bottom:10px;
+    text-shadow:0 0 6px rgba(125,211,252,.6);
+}
+
+
+/* =========================
+   GLOBO
+========================= */
+
+.globo{
+
+    position:absolute;
+
+    right:135px;
+    top:15px;
+
+    width:95px;
+    height:65px;
+
+    border:3px solid #17233f;
+
+    border-radius:50%;
+
+    background:#ffffff;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:28px;
+
+    box-shadow:
+        0 10px 20px rgba(167,139,250,.20);
+
+    animation:
+        globoFlotar 3s ease-in-out infinite;
+}
+
+
+@keyframes globoFlotar{
+
+    0%,100%{
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50%{
+        transform:
+            translateY(-8px)
+            rotate(4deg);
+    }
+}
+
+
+/* =========================
+   CORAZÓN FLOTANTE
+========================= */
+
+.corazonFlotante{
+
+    position:absolute;
+
+    right:205px;
+    top:90px;
+
+    color:#7dd3fc;
+
+    font-size:35px;
+
+    filter:drop-shadow(0 3px 6px rgba(125,211,252,.4));
+
+    animation:
+        corazonFlotante 2s ease-in-out infinite;
+}
+
+
+@keyframes corazonFlotante{
+
+    0%,100%{
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+    50%{
+        transform:
+            translateY(-12px)
+            scale(1.12);
+    }
+}
+
+
+/* =========================
+   ESTRELLA
+========================= */
+
+.estrella{
+
+    position:absolute;
+
+    right:5px;
+    top:150px;
+
+    font-size:55px;
+
+    color:#c4b5fd;
+
+    animation:
+        estrellaGirar 5s linear infinite;
+}
+
+
+@keyframes estrellaGirar{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+/* =========================
+   GARABATO
+========================= */
+
+.garabato{
+
+    position:absolute;
+
+    left:20px;
+    top:90px;
+
+    font-size:70px;
+
+    color:#a78bfa;
+
+    transform:rotate(-20deg);
+
+    animation:
+        garabatoMover 2s ease-in-out infinite;
+}
+
+
+@keyframes garabatoMover{
+
+    0%,100%{
+        transform:
+            rotate(-20deg)
+            translateX(0);
+    }
+
+    50%{
+        transform:
+            rotate(-14deg)
+            translateX(7px);
+    }
+}
+
+
+/* =========================
+   PLANTAS
+========================= */
+
+.planta{
+
+    position:absolute;
+
+    bottom:55px;
+
+    font-size:45px;
+
+    animation:
+        plantaMover 3s ease-in-out infinite;
+}
+
+
+.planta1{
+    left:40px;
+}
+
+.planta2{
+    left:105px;
+    animation-delay:.5s;
+}
+
+
+@keyframes plantaMover{
+
+    0%,100%{
+        transform:rotate(0deg);
+    }
+
+    50%{
+        transform:rotate(5deg);
+    }
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    body{
+        overflow:auto;
+    }
+
+    .pagina{
+
+        flex-direction:column;
+
+        justify-content:center;
+
+        gap:40px;
+
+        padding:50px 0;
+    }
+
+    .texto{
+
+        width:100%;
+
+        text-align:center;
+    }
+
+    .numero404{
+
+        justify-content:center;
+    }
+
+    h1{
+        font-size:45px;
+    }
+
+    .linea{
+        margin:18px auto;
+    }
+
+    .boton{
+
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .mensaje{
+
+        justify-content:center;
+
+        text-align:left;
+    }
+
+    .ilustracion{
+        width:100%;
+    }
+}
+
+
+@media(max-width:550px){
+
+    .numero{
+        font-size:90px;
+        letter-spacing:-7px;
+    }
+
+    .cero{
+        width:75px;
+        height:75px;
+    }
+
+    .cara{
+        width:48px;
+        height:48px;
+    }
+
+    .ojos{
+        gap:12px;
+        font-size:12px;
+    }
+
+    .boca{
+        width:18px;
+        height:8px;
+        border-width:2px;
+    }
+
+    h1{
+        font-size:36px;
+    }
+
+    .descripcion{
+        font-size:17px;
+    }
+
+    .linea{
+        width:80%;
+    }
+
+    .boton{
+        width:90%;
+        font-size:16px;
+    }
+
+    .ilustracion{
+
+        transform:scale(.7);
+
+        height:420px;
+    }
+}
+
+
+/* =========================
+   REDUCIR ANIMACIONES
+========================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation-duration:.01ms!important;
+
+        animation-iteration-count:1!important;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="pagina">
+
+
+    <!-- =========================
+         PARTE IZQUIERDA
+    ========================== -->
+
+    <div class="texto">
+
+
+        <!-- 404 -->
+
+        <div class="numero404">
+
+            <div class="numero">
+                4
+            </div>
+
+            <div class="cero">
+
+                <div class="cara">
+
+                    <div class="ojos">
+                        <span>•</span>
+                        <span>•</span>
+                    </div>
+
+                    <div class="boca"></div>
+
+                </div>
+
+            </div>
+
+            <div class="numero">
+                4
+            </div>
+
+        </div>
+
+
+        <!-- TÍTULO -->
+
+        <h1>
+            Página no<br>
+            encontrada
+        </h1>
+
+
+        <!-- LÍNEA -->
+
+        <div class="linea"></div>
+
+
+        <!-- DESCRIPCIÓN -->
+
+        <p class="descripcion">
+
+            Parece que la página que buscas<br>
+            no está disponible o fue movida.
+
+        </p>
+
+
+        <!-- BOTÓN -->
+
+        <button
+            class="boton"
+            onclick="volverInicio()"
+        >
+
+            <span class="casa">
+                ⌂
+            </span>
+
+            <span class="separador"></span>
+
+            <span>
+                Volver al inicio
+            </span>
+
+            <span class="flecha">
+                →
+            </span>
+
+        </button>
+
+
+        <!-- MENSAJE -->
+
+        <div class="mensaje">
+
+            <span class="corazon">
+                ♡
+            </span>
+
+            <p>
+
+                El apartado que buscas no está disponible<br>
+                en este momento. ¡Volveremos pronto!
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PARTE DERECHA
+    ========================== -->
+
+    <div class="ilustracion">
+
+
+        <!-- PARTÍCULAS -->
+
+        <div class="particula p1"></div>
+        <div class="particula p2"></div>
+        <div class="particula p3"></div>
+        <div class="particula p4"></div>
+
+
+        <!-- DECORACIONES -->
+
+        <div class="garabato">
+            〰
+        </div>
+
+        <div class="globo">
+            💔
+        </div>
+
+        <div class="corazonFlotante">
+            ♥
+        </div>
+
+        <div class="estrella">
+            ☆
+        </div>
+
+
+        <!-- SOMBRA -->
+
+        <div class="sombraRobot"></div>
+
+
+        <!-- =========================
+             ROBOT
+        ========================== -->
+
+        <div class="robot">
+
+
+            <!-- ANTENA -->
+
+            <div class="antena"></div>
+
+
+            <!-- CABEZA -->
+
+            <div class="cabeza">
+
+
+                <!-- OREJAS -->
+
+                <div class="oreja izquierda"></div>
+
+                <div class="oreja derecha"></div>
+
+
+                <!-- PANTALLA -->
+
+                <div class="pantalla">
+
+                    <div class="ojosRobot">
+
+                        <span>
+                            ×
+                        </span>
+
+                        <span>
+                            ×
+                        </span>
+
+                    </div>
+
+                    <div class="bocaRobot"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CUERPO -->
+
+            <div class="cuerpo">
+
+                <div class="corazonRobot">
+                    ♥
+                </div>
+
+
+                <!-- BRAZOS -->
+
+                <div class="brazo brazoIzquierdo"></div>
+
+                <div class="brazo brazoDerecho"></div>
+
+            </div>
+
+
+            <!-- PIERNAS -->
+
+            <div class="piernas">
+
+                <div class="pierna"></div>
+
+                <div class="pierna"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAPA -->
+
+        <div class="mapa"></div>
+
+
+        <!-- PLANTAS -->
+
+        <div class="planta planta1">
+            🌿
+        </div>
+
+        <div class="planta planta2">
+            🌿
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   BOTÓN VOLVER AL INICIO
+========================= */
+
+function volverInicio(){
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+</html>

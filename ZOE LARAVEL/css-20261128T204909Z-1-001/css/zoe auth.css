@@ -1,0 +1,130 @@
+
+.campo .msg-error{
+  display:block;margin-top:6px;font-size:.78rem;font-weight:500;line-height:1.35;color:#E0476B;
+}
+.campo .msg-error[hidden]{display:none}
+.campo.valido .input-container input{border-color:#2FAE7B}
+.campo.valido .input-container > i.icono{color:#2FAE7B}
+.campo.invalido .input-container > i.icono{color:#E0476B}
+
+/* ===== Inicio de sesión / registro con otros medios ===== */
+.social-row{margin:0}
+.btn-social{
+  width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:#fff;color:#2B2A4C;border:2px solid #DCD8F5;border-radius:14px;
+  font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.btn-social:hover{background:rgba(183,156,255,.14);border-color:#B79CFF;transform:translateY(-1px)}
+.btn-social i{font-size:1.05rem}
+.btn-social[data-proveedor="Google"] i{color:#DB4437}
+.btn-social[data-proveedor="Facebook"] i{color:#1877F2}
+.btn-social[data-proveedor="Apple"] i{color:#111}
+.social-aviso{font-size:.74rem;color:#6B6A8C;margin:.2rem 0 1rem}
+
+/* ===== Ventanas (Bootstrap modal) de registro, otros medios y recuperación ===== */
+.modal-auth .modal-content{
+  border:0;border-radius:24px;background:rgba(255,255,255,.97);
+  box-shadow:0 30px 70px rgba(90,70,170,.3);font-family:'Poppins',system-ui,sans-serif;color:#2B2A4C;
+}
+.modal-auth .modal-header{padding:1.5rem 1.5rem .25rem;align-items:flex-start}
+.modal-auth .modal-body{padding:1rem 1.5rem 1.6rem}
+.modal-auth .modal-title{font-size:1.35rem;font-weight:700;letter-spacing:-.3px;margin:0}
+.modal-auth .modal-sub{margin:.25rem 0 0;font-size:.85rem;color:#6B6A8C}
+.modal-auth .btn-close:focus-visible{outline:3px solid #3FA9F5;outline-offset:2px;box-shadow:none}
+.modal-auth .campo{margin-bottom:16px}
+.modal-auth .separador{margin:18px 0 14px}
+@media (max-width:575.98px){
+  .modal-auth .modal-content{border-radius:0}
+  .modal-auth .modal-header{padding:1.2rem 1.1rem .25rem}
+  .modal-auth .modal-body{padding:1rem 1.1rem 1.4rem}
+}
+
+/* ===== Fuerza y reglas de la contraseña nueva ===== */
+.fuerza{height:6px;margin-top:10px;background:#ECEAF8;border-radius:99px}
+.fuerza .progress-bar{width:0;border-radius:99px;transition:width .25s,background-color .25s}
+.reglas{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:.74rem;color:#6B6A8C}
+.reglas li::before{
+  content:"\f111";font-family:"Font Awesome 6 Free";font-weight:400;font-size:.55rem;margin-right:.45rem;vertical-align:.1em;
+}
+.reglas li.ok{color:#2FAE7B}
+.reglas li.ok::before{content:"\f00c";font-weight:900}
+@media (max-width:359.98px){.reglas{grid-template-columns:1fr}}
+
+/* ===== Casilla de términos ===== */
+.campo .remember{align-items:flex-start;line-height:1.4;font-size:.85rem}
+.campo .remember input{margin-top:3px;flex-shrink:0}
+
+/* ===== Perfil: cerrar sesión y pantalla bloqueada sin sesión ===== */
+.btn-salir{
+  width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  background:rgba(255,255,255,.92);color:var(--error,#E0476B);
+  border:2px solid var(--borde,#E8EAF5);border-radius:99px;
+  font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;
+  transition:background .2s,border-color .2s;
+}
+.btn-salir:hover{background:#FDEBF0;border-color:#F3B8C8}
+.sin-sesion .topbar,.sin-sesion main,.sin-sesion .nav-inferior{
+  filter:blur(7px);pointer-events:none;user-select:none;
+}
+
+/* ===== Login: pestañas Usuario / Administrador ===== */
+.acceso-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 22px;
+  background:rgba(183,156,255,.16);border-radius:14px;
+}
+.acceso-tab{
+  display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border:0;border-radius:11px;
+  background:transparent;color:#6B6A8C;font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+.acceso-tab:hover{color:#8F6BFF}
+.acceso-tab.activo{background:#fff;color:#8F6BFF;box-shadow:0 4px 12px rgba(111,120,245,.2)}
+.acceso-tab:focus-visible{outline:3px solid #3FA9F5;outline-offset:2px}
+.nota-admin{margin:14px 0 0;text-align:center;font-size:.78rem;color:#6B6A8C}
+#bloqueUsuario[hidden],.nota-admin[hidden]{display:none}
+
+/* ===== Perfil: apartado "Crea tu perfil" ===== */
+.aviso-crear{
+  display:flex;gap:.85rem;align-items:flex-start;margin:0 0 1.25rem;padding:1rem 1.1rem;
+  border-radius:20px;border:1px solid #fff;color:#161833;
+  background:linear-gradient(120deg,rgba(109,92,246,.12),rgba(56,189,248,.16));
+  box-shadow:0 10px 28px rgba(60,60,120,.08);
+}
+.aviso-crear[hidden]{display:none}
+.aviso-icono{
+  width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;color:#fff;
+  background:linear-gradient(100deg,#5B4FE0 0%,#3FB6F8 100%);
+}
+.aviso-crear strong{display:block;font-size:.88rem;font-weight:800}
+.aviso-crear p{margin:.2rem 0 0;font-size:.74rem;color:#7A7F9A;line-height:1.45}
+.btn-salir[hidden]{display:none}
+.btn-admin{color:var(--lila,#6D5CF6)}
+.btn-admin:hover{background:#EEEBFF;border-color:#C9BEFF}
+
+/* ===== Perfil: contactos de emergencia agregados por la persona ===== */
+.msg-error[hidden]{display:none}
+.fila-contacto{display:flex;align-items:center;gap:.4rem}
+.fila-contacto .contacto{flex:1;min-width:0}
+.btn-mini{
+  width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:0;border-radius:50%;
+  background:#F1F2F7;color:#7A7F9A;font-size:.74rem;cursor:pointer;transition:background .15s,color .15s;
+}
+.btn-mini:hover{background:#E6E3FF;color:#6D5CF6}
+.btn-mini.peligro:hover{background:#FDEBF0;color:#E0476B}
+.vacio-contactos{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem;
+  padding:1.2rem .8rem;border:2px dashed #E1E4F2;border-radius:16px;background:#FAFBFE;
+}
+.vacio-contactos[hidden]{display:none}
+.vacio-icono{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#EAE7FF;color:#6D5CF6}
+.vacio-contactos strong{font-size:.8rem;font-weight:700}
+.vacio-contactos p{margin:0;font-size:.7rem;color:#7A7F9A;line-height:1.45}
+.btn-agregar{
+  width:100%;height:46px;margin-top:.9rem;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  border:2px solid #E8EAF5;border-radius:99px;background:#fff;color:#6D5CF6;
+  font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.btn-agregar:hover{background:#EEEBFF;border-color:#C9BEFF}
+.btn-agregar[hidden],#notaContactos[hidden]{display:none}
+select.campo-input{appearance:auto;padding-right:.6rem}
