@@ -1,0 +1,292 @@
+import 'package:flutter/material.dart';
+
+class CuestionariosScreen extends StatefulWidget {
+  const CuestionariosScreen({super.key});
+
+  @override
+  State<CuestionariosScreen> createState() =>
+      _CuestionariosScreenState();
+}
+
+class _CuestionariosScreenState extends State<CuestionariosScreen> {
+  static const morado = Color(0xFF7167D9);
+  static const texto = Color(0xFF292847);
+
+  int preguntaActual = 0;
+
+  final List<String> preguntas = [
+    '¿Cómo te has sentido hoy?',
+    '¿Has sentido preocupación durante el día?',
+    '¿Has tenido dificultades para dormir?',
+    '¿Has sentido falta de motivación?',
+    '¿Has podido disfrutar de tus actividades?',
+  ];
+
+      List<List<String>> get opciones => <List<String>>[
+    ['Muy bien', 'Bien', 'Más o menos', 'Triste', 'Muy mal'],
+    ['Nunca', 'Pocas veces', 'A veces', 'Frecuentemente'],
+    ['Nunca', 'Pocas veces', 'A veces', 'Frecuentemente'],
+    ['Nunca', 'Pocas veces', 'A veces', 'Frecuentemente'],
+    ['Siempre', 'Casi siempre', 'A veces', 'Casi nunca'],
+  ];
+
+  final List<int> respuestas = [-1, -1, -1, -1, -1];
+
+  void continuar() {
+    if (respuestas[preguntaActual] == -1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Selecciona una respuesta para continuar'),
+        ),
+      );
+      return;
+    }
+
+    if (preguntaActual < preguntas.length - 1) {
+      setState(() {
+        preguntaActual++;
+      });
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ResultadoScreen(
+            preguntas: preguntas,
+            opciones: opciones,
+            respuestas: respuestas,
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final opcionesActuales = opciones[preguntaActual];
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F8FD),
+      appBar: AppBar(
+        title: const Text('Cuestionarios'),
+        backgroundColor: const Color(0xFFF8F8FD),
+        foregroundColor: texto,
+        elevation: 0,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Pregunta ${preguntaActual + 1} de ${preguntas.length}',
+              style: const TextStyle(
+                color: morado,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
+            LinearProgressIndicator(
+              value: (preguntaActual + 1) / preguntas.length,
+              backgroundColor: const Color(0xFFE7E5F3),
+              color: morado,
+              minHeight: 7,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            const SizedBox(height: 35),
+            Text(
+              preguntas[preguntaActual],
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: texto,
+              ),
+            ),
+            const SizedBox(height: 25),
+            Expanded(
+              child: ListView.builder(
+                itemCount: opcionesActuales.length,
+                itemBuilder: (context, index) {
+                  final seleccionada =
+                      respuestas[preguntaActual] == index;
+
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        respuestas[preguntaActual] = index;
+                      });
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 13),
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: seleccionada
+                            ? const Color(0xFFE9E7FF)
+                            : Colors.white,
+                        borderRadius: BorderRadius.circular(17),
+                        border: Border.all(
+                          color: seleccionada
+                              ? morado
+                              : const Color(0xFFEAE9F1),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              opcionesActuales[index],
+                              style: const TextStyle(
+                                fontSize: 16,
+                                color: texto,
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            seleccionada
+                                ? Icons.radio_button_checked
+                                : Icons.radio_button_off,
+                            color: seleccionada ? morado : Colors.grey,
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            Row(
+              children: [
+                if (preguntaActual > 0)
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        setState(() {
+                          preguntaActual--;
+                        });
+                      },
+                      child: const Text('Anterior'),
+                    ),
+                  ),
+                if (preguntaActual > 0)
+                  const SizedBox(width: 12),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: continuar,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: morado,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: Text(
+                      preguntaActual == preguntas.length - 1
+                          ? 'Ver resultado'
+                          : 'Continuar',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ResultadoScreen extends StatelessWidget {
+  final List<String> preguntas;
+  final List<List<String>> opciones;
+  final List<int> respuestas;
+
+  const ResultadoScreen({
+    super.key,
+    required this.preguntas,
+    required this.opciones,
+    required this.respuestas,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F8FD),
+      appBar: AppBar(
+        title: const Text('Mis respuestas'),
+        backgroundColor: const Color(0xFFF8F8FD),
+        foregroundColor: const Color(0xFF292847),
+        elevation: 0,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(22),
+        children: [
+          const Icon(
+            Icons.favorite_rounded,
+            color: Color(0xFF7167D9),
+            size: 65,
+          ),
+          const SizedBox(height: 15),
+          const Text(
+            '¡Gracias por compartir!',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 23,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF292847),
+            ),
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'Este es un resumen de tus respuestas. '
+            'Recuerda que no es un diagnóstico psicológico.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              color: Color(0xFF77768D),
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 25),
+          for (int i = 0; i < preguntas.length; i++)
+            Container(
+              margin: const EdgeInsets.only(bottom: 13),
+              padding: const EdgeInsets.all(17),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(17),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    preguntas[i],
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF292847),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    opciones[i][respuestas[i]],
+                    style: const TextStyle(
+                      color: Color(0xFF7167D9),
+                      fontSize: 15,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 15),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.popUntil(context, (route) => route.isFirst);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF7167D9),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 16),
+            ),
+            child: const Text('Volver al inicio'),
+          ),
+        ],
+      ),
+    );
+  }
+}
