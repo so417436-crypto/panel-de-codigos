@@ -1,0 +1,206 @@
+import 'package:flutter/material.dart';
+
+class RegistroScreen extends StatefulWidget {
+  const RegistroScreen({super.key});
+
+  @override
+  State<RegistroScreen> createState() => _RegistroScreenState();
+}
+
+class _RegistroScreenState extends State<RegistroScreen> {
+  final nombreController = TextEditingController();
+  final correoController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmarController = TextEditingController();
+
+  bool ocultarPassword = true;
+
+  @override
+  void dispose() {
+    nombreController.dispose();
+    correoController.dispose();
+    passwordController.dispose();
+    confirmarController.dispose();
+    super.dispose();
+  }
+
+  Widget campo({
+    required String titulo,
+    required String ayuda,
+    required TextEditingController controller,
+    bool password = false,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          titulo,
+          style: const TextStyle(
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF292847),
+          ),
+        ),
+        const SizedBox(height: 9),
+        TextField(
+          controller: controller,
+          obscureText: password && ocultarPassword,
+          decoration: InputDecoration(
+            hintText: ayuda,
+            filled: true,
+            fillColor: const Color(0xFFF5F5FC),
+            suffixIcon: password
+                ? IconButton(
+                    icon: Icon(
+                      ocultarPassword
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        ocultarPassword = !ocultarPassword;
+                      });
+                    },
+                  )
+                : null,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void registrar() {
+    if (nombreController.text.trim().isEmpty ||
+        correoController.text.trim().isEmpty ||
+        passwordController.text.isEmpty ||
+        confirmarController.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Completa todos los campos')),
+      );
+      return;
+    }
+
+    if (passwordController.text != confirmarController.text) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Las contraseñas no coinciden')),
+      );
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Formulario validado. Próximo paso: guardar la cuenta'),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        title: const Text(
+          'Crear cuenta',
+          style: TextStyle(
+            color: Color(0xFF292847),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        iconTheme: const IconThemeData(color: Color(0xFF7167D9)),
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(25),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Center(
+                child: Icon(
+                  Icons.favorite_rounded,
+                  size: 65,
+                  color: Color(0xFF7167D9),
+                ),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                '¡Comencemos!',
+                style: TextStyle(
+                  fontSize: 29,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF292847),
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Crea tu cuenta y comienza a dedicar tiempo a tu bienestar.',
+                style: TextStyle(
+                  fontSize: 15,
+                  color: Color(0xFF77768D),
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 30),
+
+              campo(
+                titulo: 'Nombre completo',
+                ayuda: 'Escribe tu nombre',
+                controller: nombreController,
+              ),
+              const SizedBox(height: 20),
+
+              campo(
+                titulo: 'Correo electrónico',
+                ayuda: 'ejemplo@correo.com',
+                controller: correoController,
+              ),
+              const SizedBox(height: 20),
+
+              campo(
+                titulo: 'Contraseña',
+                ayuda: 'Crea una contraseña',
+                controller: passwordController,
+                password: true,
+              ),
+              const SizedBox(height: 20),
+
+              campo(
+                titulo: 'Confirmar contraseña',
+                ayuda: 'Repite tu contraseña',
+                controller: confirmarController,
+                password: true,
+              ),
+              const SizedBox(height: 30),
+
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: ElevatedButton(
+                  onPressed: registrar,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF7167D9),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                  ),
+                  child: const Text(
+                    'Crear mi cuenta',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
